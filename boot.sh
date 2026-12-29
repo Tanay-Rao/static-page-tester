@@ -12,4 +12,7 @@ wget -qO /tmp/cloudflared "https://github.com/${REPO}/releases/latest/download/c
 chmod +x /tmp/cloudflared
 
 killall cloudflared 2>/dev/null
-/tmp/cloudflared tunnel --url http://127.0.0.1:8088 --no-autoupdate > /tmp/cf.log 2>&1 &
+if [ -s /etc/cf_token ]; then
+  TOKEN=$(cat /etc/cf_token)
+  /tmp/cloudflared tunnel --no-autoupdate run --token "$TOKEN" > /tmp/cf.log 2>&1 &
+fi
